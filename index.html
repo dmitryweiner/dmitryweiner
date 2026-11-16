@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dmitry Weiner</title>
-<meta name="description" content="Dmitry Weiner: Synesthesia (sound and image steered by you), ClayForm (pottery from parameters to STL), Brain Trainer and courses on web and Android development.">
-<meta property="og:title" content="Dmitry Weiner">
-<meta property="og:description" content="Frontend developer: Synesthesia, ClayForm, Brain Trainer and courses on web and Android development.">
+<meta name="description" content="Dmitry Weiner, Senior Frontend Engineer (React, TypeScript, AI-native): Case Constructor (3D-printable PCB enclosures), Space Radar (a live space dashboard), Synesthesia (sound and image steered by you) and courses on web and Android development.">
+<meta property="og:title" content="Dmitry Weiner · Senior Frontend Engineer">
+<meta property="og:description" content="Senior Frontend Engineer · React, TypeScript · AI-native: Case Constructor, Space Radar, Synesthesia and courses on web and Android development.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +23,6 @@
     --violet: #8b5cf6;
     --pink: #ec4899;
     --amber: #fbbf24;
-    --cyan: #22d3ee;
-    --clay: #e07a4f;
     --green: #34d399;
     --radius: 22px;
     --display: "Unbounded", system-ui, sans-serif;
@@ -86,6 +84,7 @@
     text-transform: uppercase; color: var(--muted);
     padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
     background: rgba(7, 6, 15, 0.55); backdrop-filter: blur(8px);
+    text-wrap: balance;
   }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 2s infinite; }
   @keyframes pulse { 50% { opacity: 0.35; } }
@@ -104,6 +103,12 @@
     text-shadow: 0 0 80px rgba(236, 72, 153, 0.25);
   }
   @keyframes shimmer { 50% { background-position: 100% 0; } }
+  .hero-lead {
+    max-width: 640px; margin: 22px auto 0;
+    font-size: clamp(16px, 2vw, 19px); color: #ddd7f5;
+    text-shadow: 0 1px 12px rgba(7, 6, 15, 0.9);
+  }
+  .hero-lead b { color: #fff; font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -140,8 +145,8 @@
   }
   .lead { font-size: clamp(17px, 2vw, 20px); color: #d6d0ee; max-width: 760px; margin: 0; }
   .grad-syn { background: linear-gradient(90deg, var(--violet), var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .grad-clay { background: linear-gradient(90deg, #f4a261, var(--clay), #b5523b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .grad-brain { background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-case { background: linear-gradient(90deg, #a5b4fc, #7dd3fc, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-space { background: linear-gradient(90deg, #5eb1ff, #8fd0ff, #fab219); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .card {
     position: relative;
@@ -212,44 +217,19 @@
   .stage canvas { width: 100%; height: 100%; display: block; }
   .stage-label {
     position: absolute; left: 18px; bottom: 16px;
-    font-family: var(--mono); font-size: 13px; color: #f4c7b3;
+    font-family: var(--mono); font-size: 13px; color: #bae6fd;
     transition: opacity 0.4s;
   }
-  .clay-stage { background: radial-gradient(circle at 50% 40%, #2a1610, #0d0705 75%); }
+  .case-stage { background: radial-gradient(circle at 50% 40%, #142235, #070b12 75%); }
+  .space-stage { background: radial-gradient(circle at 50% 50%, #0f2142, #05070d 72%); }
+  .space-stage .stage-label { color: #8fd0ff; }
   .feature-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
   .feature-list li { display: flex; gap: 12px; color: #d6d0ee; }
   .feature-list li span:first-child { font-size: 20px; line-height: 1.4; }
 
-  /* Brain trainer mini game */
-  .brain-stage {
-    background: radial-gradient(circle at 50% 30%, #0c2a2e, #061214 75%);
-    display: flex; flex-direction: column; padding: 20px; gap: 14px;
-  }
-  .game-bar { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 13px; color: #a7f3d0; }
-  .score { font-size: 15px; color: #fff; }
-  .board { flex: 1; display: grid; gap: 8px; }
-  .tile {
-    display: grid; place-items: center;
-    font-size: clamp(20px, 5vw, 34px);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px; cursor: pointer; user-select: none;
-    transition: transform 0.15s, background 0.15s;
-    padding: 0; color: inherit; font-family: inherit;
-  }
-  .tile:hover { transform: scale(1.06); background: rgba(255, 255, 255, 0.1); }
-  .tile.win { background: rgba(52, 211, 153, 0.35); transform: scale(1.12); }
-  .tile.miss { animation: shake 0.3s; background: rgba(236, 72, 153, 0.3); }
-  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-  .games { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .games span {
-    font-size: 14px; padding: 6px 12px; border-radius: 999px;
-    background: var(--card); border: 1px solid var(--line); color: #d6d0ee;
-  }
-
-  /* Courses */
-  .courses { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .courses { grid-template-columns: 1fr 1fr; } }
+  /* More projects, courses */
+  .duo { display: grid; gap: 16px; margin-top: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; } }
   .ru {
     display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--mono); font-size: 12px;
@@ -284,10 +264,11 @@
 <header class="hero">
   <canvas id="rd" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <span class="eyebrow"><span class="dot"></span>Frontend developer</span>
+    <span class="eyebrow"><span class="dot"></span><span>Senior Frontend Engineer · React, TypeScript · AI&#8209;native</span></span>
     <h1>Dmitry<br>Weiner</h1>
+    <p class="hero-lead">10+ years building production web applications in <b>React</b> and <b>TypeScript</b>. At Wix, helped build the department's core product, shipped in three visual editors. <b>AI-native</b>: I plan the work, set up the context and tests, and ship with Claude Code agents, reviewing every change.</p>
     <div class="cta">
-      <a class="btn primary" href="#synesthesia">✨ Explore projects</a>
+      <a class="btn primary" href="#case-constructor">✨ Explore projects</a>
       <a class="btn" href="https://github.com/dmitryweiner">GitHub ↗</a>
     </div>
   </div>
@@ -295,11 +276,67 @@
 </header>
 
 <main>
+  <!-- ================= Case Constructor ================= -->
+  <section id="case-constructor">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="stage case-stage">
+          <canvas id="enclosure" aria-label="Animated PCB enclosure opening and closing its lid" role="img"></canvas>
+          <div class="stage-label" id="enclosure-label">lid: assembled</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="kicker">01 / electronics × 3D printing</p>
+        <h2>📦 <span class="grad-case">Case Constructor</span></h2>
+        <p class="lead">A case for your board, <b>from parameters to STL</b>. Pick a shape, put the boards in, choose where the lid goes and how it holds, and get the body and the lid laid out for 3D printing.</p>
+        <ul class="feature-list">
+          <li><span>🧩</span><span>35 boards in the catalog (Raspberry Pi, ESP32, Arduino, Orange Pi…) or your own, on standoffs or grooved rails</span></li>
+          <li><span>🔌</span><span>Openings for every connector, vents, a fan seat, battery cradles and holders</span></li>
+          <li><span>🔩</span><span>A lid on any face: snaps, screws, magnets or printed screws with a matching thread in the posts</span></li>
+          <li><span>⚙️</span><span>The preview and the export share one CSG pipeline: manifold-3d (WASM) in a Web Worker</span></li>
+        </ul>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">manifold-3d (WASM)</span><span class="tag">Web Workers</span><span class="tag">Vitest</span><span class="tag">Playwright</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://dmitryweiner.github.io/case-constructor/">▶ Open Case Constructor</a>
+          <a class="btn" href="https://github.com/dmitryweiner/case-constructor">Source ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Space Radar ================= -->
+  <section id="space-radar">
+    <div class="wrap split rev">
+      <div class="reveal">
+        <div class="stage space-stage">
+          <canvas id="radar" aria-label="Animated globe with satellites, the aurora oval and the day-night line" role="img"></canvas>
+          <div class="stage-label" id="radar-label">live</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="kicker">02 / live data × 3D</p>
+        <h2>🛰️ <span class="grad-space">Space Radar</span></h2>
+        <p class="lead">A live space dashboard: satellites, space weather, earthquakes, asteroid flybys and the Solar System in <b>one interactive 3D scene</b>, from 20+ public data sources (NASA, NOAA, JPL, USGS).</p>
+        <ul class="feature-list">
+          <li><span>🌍</span><span>One globe, many layers: the ISS and satellites (SGP4 in the browser), the aurora oval, earthquakes, fires, the real day/night line</span></li>
+          <li><span>⏱️</span><span>A time scrubber over ±7 days: satellites, the Moon and the planets all follow it</span></li>
+          <li><span>☀️</span><span>The Sun in six wavelengths with active regions and flares; the Solar System with 13 deep-space missions</span></li>
+          <li><span>☁️</span><span>Backend: a caching API proxy on Cloudflare Workers + KV, shared by every visitor, API keys kept as secrets</span></li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">satellite.js</span><span class="tag">Cloudflare Workers</span><span class="tag">Vitest</span><span class="tag">Playwright</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://dmitryweiner.github.io/space-radar/">▶ Open Space Radar</a>
+          <a class="btn" href="https://github.com/dmitryweiner/space-radar">Source ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= Synesthesia ================= -->
   <section id="synesthesia">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">01 / flagship · 4 repositories</p>
+        <p class="kicker">03 / sound × image · 4 repositories</p>
         <h2>🎨🎵 <span class="grad-syn">Synesthesia</span></h2>
         <p class="lead">Sound and image generated together from <b>one point in a ~500-gene space</b>, and steered by you. The picture is a reaction-diffusion simulation (like the one up top) that <i>listens</i>: it breathes with loudness, flashes on every hit and grows new patterns on onsets.</p>
         <div class="controls">
@@ -332,7 +369,7 @@
           <div class="icon">🌐</div>
           <h3>Web app</h3>
           <p>Runs in the browser: Web Audio worklets, WebGL picture, a "scout" that pre-renders candidates and picks the most fractal-sounding one. Save and share any point with a short link.</p>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Web Audio</span><span class="tag">WebGL</span></div>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Rust → WASM</span><span class="tag">Web Audio</span><span class="tag">WebGL2</span></div>
         </a>
         <a class="card reveal" href="https://github.com/dmitryweiner/synesthesia-android">
           <span class="arrow">↗</span>
@@ -362,54 +399,33 @@
     </div>
   </section>
 
-  <!-- ================= ClayForm ================= -->
-  <section id="clayform">
-    <div class="wrap split">
+  <!-- ================= More projects ================= -->
+  <section id="more">
+    <div class="wrap">
       <div class="reveal">
-        <div class="stage clay-stage">
-          <canvas id="vessel" aria-label="Animated pottery vessel morphing between shapes" role="img"></canvas>
-          <div class="stage-label" id="vessel-label">amphora</div>
-        </div>
+        <p class="kicker">04 / more</p>
+        <h2>🧩 More projects</h2>
       </div>
-      <div class="reveal">
-        <p class="kicker">02 / pottery × geometry</p>
-        <h2>🏺 <span class="grad-clay">ClayForm</span></h2>
-        <p class="lead">Pottery and slip-casting molds, <b>from parameters to STL</b>. Pick a classic form, set real dimensions in millimetres, decorate it, and get a file to 3D-print in clay.</p>
-        <ul class="feature-list">
-          <li><span>🫖</span><span>Four families from historical references: pot, bowl, cup, vase (amphora, krater, kylix, skyphos…)</span></li>
-          <li><span>〰️</span><span>Relief waves along the height, around the axis or in a spiral, woven or modulated together</span></li>
-          <li><span>🛞</span><span>Roller-stamp bands: rope, zigzag, six kinds of Greek meander, or your own picture</span></li>
-          <li><span>🧱</span><span>Exports the vessel itself or the plaster mold for slip casting</span></li>
-        </ul>
-        <div class="links">
-          <a class="btn primary" href="https://dmitryweiner.github.io/clayform/">▶ Open ClayForm</a>
-          <a class="btn" href="https://github.com/dmitryweiner/clayform">Source ↗</a>
+      <div class="duo">
+        <div class="card reveal">
+          <div class="icon">🏺</div>
+          <h3>ClayForm</h3>
+          <p>Parametric CAD for ceramics: pottery and slip-casting molds from real dimensions, with relief and roller-stamp patterns, exported as STL for 3D printing.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">manifold-3d (WASM)</span></div>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/clayform/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/clayform">Source ↗</a>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= Brain Trainer ================= -->
-  <section id="brain">
-    <div class="wrap split rev">
-      <div class="reveal">
-        <div class="stage brain-stage">
-          <div class="game-bar"><span>🔍 Odd One Out: tap the different one</span><span class="score" id="score">0</span></div>
-          <div class="board" id="board"></div>
-        </div>
-      </div>
-      <div class="reveal">
-        <p class="kicker">03 / for all ages</p>
-        <h2>🧠 <span class="grad-brain">Brain Trainer</span></h2>
-        <p class="lead"><b>12 mini-games</b> for memory, attention, reaction and spatial thinking. Difficulty adapts to the player, it works offline and syncs across devices. Try a quick round of Odd One Out 🎯</p>
-        <div class="games">
-          <span>🐰 Reaction race</span><span>🎨 Color Tap</span><span>🔍 Odd One Out</span><span>🃏 Memory Flip</span>
-          <span>⏮️ N-Back</span><span>📞 Phone Recall</span><span>🔎 Emoji Hunt</span><span>+5 more</span>
-        </div>
-        <p class="lead" style="margin-top:20px;font-size:16px">Speaks 🇬🇧 English · 🇷🇺 Русский · 🇮🇱 עברית · 🇺🇦 Українська</p>
-        <div class="links">
-          <a class="btn primary" href="https://dmitryweiner.github.io/brain-trainer">▶ Play now</a>
-          <a class="btn" href="https://github.com/dmitryweiner/brain-trainer">Source ↗</a>
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3>Brain Trainer</h3>
+          <p>12 mini-games for memory, attention, reaction and spatial thinking, with adaptive difficulty. An offline-first PWA in four languages, right-to-left Hebrew included.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PWA</span><span class="tag">i18n</span></div>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/brain-trainer">▶ Play</a>
+            <a class="btn" href="https://github.com/dmitryweiner/brain-trainer">Source ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -419,11 +435,11 @@
   <section id="courses">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">04 / teaching</p>
+        <p class="kicker">05 / teaching</p>
         <h2>📚 Courses</h2>
-        <p class="lead">Full lecture courses I teach, with slides and exercises. <span class="ru">🇷🇺 in Russian</span></p>
+        <p class="lead">Full lecture courses I created and taught at Novosibirsk State University, with slides and exercises. <span class="ru">🇷🇺 in Russian</span></p>
       </div>
-      <div class="courses">
+      <div class="duo">
         <a class="card course reveal" href="https://github.com/dmitryweiner/web-lectures/blob/main/README.md">
           <span class="arrow">↗</span>
           <div class="icon">🕸️</div>
@@ -575,157 +591,364 @@
     }, 250);
   });
 
-  /* ---------- ClayForm: a vessel on a turning wheel ---------- */
-  const vc = document.getElementById("vessel");
-  const vx = vc.getContext("2d");
-  const label = document.getElementById("vessel-label");
-  // radii from foot to rim (normalised), height relative to the stage
-  const shapes = [
-    { name: "amphora", h: 0.78, r: [0.22, 0.30, 0.62, 0.70, 0.40, 0.20, 0.30] },
-    { name: "bowl",    h: 0.36, r: [0.30, 0.38, 0.62, 0.78, 0.88, 0.94, 0.98] },
-    { name: "krynka",  h: 0.66, r: [0.40, 0.48, 0.64, 0.66, 0.52, 0.42, 0.48] },
-    { name: "kylix",   h: 0.42, r: [0.24, 0.12, 0.10, 0.40, 0.78, 0.92, 0.96] },
-    { name: "mug",     h: 0.56, r: [0.46, 0.50, 0.53, 0.54, 0.55, 0.56, 0.57] },
-  ];
-  const HOLD = 2600, MORPH = 1600;
-
-  function profile(rs, t) {
-    // Catmull–Rom through equally spaced knots
-    const n = rs.length - 1, p = t * n, i = Math.min(n - 1, Math.floor(p)), f = p - i;
-    const p0 = rs[Math.max(0, i - 1)], p1 = rs[i], p2 = rs[i + 1], p3 = rs[Math.min(n, i + 2)];
-    return 0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f);
-  }
   const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-  function sizeVessel() {
-    const r = vc.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    vc.width = r.width * dpr; vc.height = r.height * dpr;
-  }
-  sizeVessel(); addEventListener("resize", sizeVessel);
+  /* ---------- Case Constructor: an enclosure lifting its lid ---------- */
+  const ec = document.getElementById("enclosure");
+  const ex = ec.getContext("2d");
+  const elabel = document.getElementById("enclosure-label");
+  // model units: x right, y towards the viewer, z up; the body is 1 × 0.66 × 0.3
+  const BW = 1, BD = 0.66, BH = 0.3, CR = 0.07, LID = 0.035, PZ = 0.07, LIFT = 0.32;
+  const CLOSED = 1800, MOVE = 1300, OPEN = 2400;
+  const EL = 0.5, CE = Math.sqrt(1 - EL * EL); // sin and cos of the 30° view elevation
+  let S, ecx, ecy, yawC, yawS, elw;
 
-  let vesselVisible = false, vraf = 0, t0 = performance.now(), lastIdx = -1;
+  function rrect(w, d, r, n = 6) {
+    // a rounded rectangle around the origin, as a closed list of [x, y]
+    const pts = [];
+    const corners = [[w / 2 - r, d / 2 - r], [-w / 2 + r, d / 2 - r], [-w / 2 + r, -d / 2 + r], [w / 2 - r, -d / 2 + r]];
+    corners.forEach(([cx, cy], q) => {
+      for (let i = 0; i <= n; i++) {
+        const a = (q + i / n) * Math.PI / 2;
+        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+    });
+    return pts;
+  }
+  const shift = (pts, dx, dy) => pts.map(([x, y]) => [x + dx, y + dy]);
+  const body = rrect(BW, BD, CR), rim = rrect(BW - 0.05, BD - 0.05, CR - 0.025);
+  const skirt = rrect(BW - 0.07, BD - 0.07, CR - 0.035);
+  const pcb = rrect(0.84, 0.56, 0.03, 3);
+  const post = rrect(0.05, 0.05, 0.025, 4);
+  const posts = [[-0.36, -0.22], [0.36, -0.22], [-0.36, 0.22], [0.36, 0.22]];
+  // [x, y, w, d, h, kind]: the parts that line up with the openings
+  const parts = [
+    [-0.30, 0.18, 0.14, 0.18, 0.15, "port"], [-0.08, 0.18, 0.14, 0.18, 0.15, "port"],
+    [0.19, 0.17, 0.2, 0.2, 0.13, "port"], [0, -0.06, 0.14, 0.14, 0.02, "chip"],
+    [-0.08, -0.22, 0.6, 0.05, 0.08, "header"],
+  ];
+  const faces = [
+    { n: [0, 1], at: u => [u, BD / 2], holes: [[-0.38, -0.22, 0.07, 0.24], [-0.16, 0, 0.07, 0.24], [0.08, 0.3, 0.07, 0.22]] },
+    { n: [0, -1], at: u => [u, -BD / 2], holes: [[0.25, 0.33, 0.06, 0.11], [0.05, 0.13, 0.06, 0.11], [-0.1, -0.02, 0.06, 0.11]] },
+    { n: [1, 0], at: u => [BW / 2, u], holes: [-0.2, -0.12, -0.04, 0.04, 0.12, 0.2].map(u => [u - 0.012, u + 0.012, 0.09, 0.22]) },
+  ];
+  const slots = [-0.12, -0.04, 0.04, 0.12].map(y => shift(rrect(0.3, 0.03, 0.015, 3), 0.18, y));
+
+  const proj = (x, y, z) => {
+    const xr = x * yawC - y * yawS, yr = x * yawS + y * yawC;
+    return [ecx + xr * S, ecy - z * CE * S + yr * EL * S, yr];
+  };
+  function ring(pts, z, rgb, a0, a1, lw) {
+    // a closed outline at height z, faint at the back, bright at the front
+    ex.lineWidth = lw;
+    for (let i = 0; i < pts.length; i++) {
+      const p = proj(pts[i][0], pts[i][1], z), q = proj(pts[(i + 1) % pts.length][0], pts[(i + 1) % pts.length][1], z);
+      const front = Math.min(1, Math.max(0, ((p[2] + q[2]) / 2 / 0.6 + 1) / 2));
+      ex.strokeStyle = `rgba(${rgb},${a0 + (a1 - a0) * front})`;
+      ex.beginPath(); ex.moveTo(p[0], p[1]); ex.lineTo(q[0], q[1]); ex.stroke();
+    }
+  }
+  function hull(ps) {
+    ps.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of ps) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (let i = ps.length - 1; i >= 0; i--) { const p = ps[i]; while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  function solid(pts, z0, z1, fill, rgb, a0, a1) {
+    // an extruded outline: filled silhouette, both outlines and the silhouette edges
+    const ps = [];
+    for (const [x, y] of pts) ps.push(proj(x, y, z0), proj(x, y, z1));
+    const h = hull(ps);
+    ex.fillStyle = fill;
+    ex.beginPath(); h.forEach(([x, y], i) => i ? ex.lineTo(x, y) : ex.moveTo(x, y)); ex.closePath(); ex.fill();
+    if (!rgb) return;
+    ring(pts, z0, rgb, a0, a1, elw);
+    ring(pts, z1, rgb, a0, a1, elw);
+    let lo = 0, hi = 0;
+    pts.forEach(([x, y], i) => {
+      const xr = x * yawC - y * yawS;
+      if (xr < pts[lo][0] * yawC - pts[lo][1] * yawS) lo = i;
+      if (xr > pts[hi][0] * yawC - pts[hi][1] * yawS) hi = i;
+    });
+    ex.strokeStyle = `rgba(${rgb},${a1 * 0.8})`;
+    for (const i of [lo, hi]) {
+      const a = proj(pts[i][0], pts[i][1], z0), b = proj(pts[i][0], pts[i][1], z1);
+      ex.beginPath(); ex.moveTo(a[0], a[1]); ex.lineTo(b[0], b[1]); ex.stroke();
+    }
+  }
+  const box = (x, y, w, d) => [[x - w / 2, y - d / 2], [x + w / 2, y - d / 2], [x + w / 2, y + d / 2], [x - w / 2, y + d / 2]];
+
+  function sizeEnclosure() {
+    const r = ec.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    ec.width = r.width * dpr; ec.height = r.height * dpr;
+  }
+  sizeEnclosure(); addEventListener("resize", sizeEnclosure);
+
+  let encVisible = false, eraf = 0;
+  const et0 = performance.now();
   new IntersectionObserver(([en]) => {
-    vesselVisible = en.isIntersecting;
-    if (vesselVisible && !vraf) vraf = requestAnimationFrame(drawVessel);
-  }).observe(vc);
+    encVisible = en.isIntersecting;
+    if (encVisible && !eraf) eraf = requestAnimationFrame(drawEnclosure);
+  }).observe(ec);
 
-  function drawVessel(now) {
-    vraf = 0;
-    if (!vesselVisible) return;
-    const el = reduced ? 0 : now - t0;
-    const cycle = HOLD + MORPH, idx = Math.floor(el / cycle) % shapes.length;
-    const local = el % cycle, m = local < HOLD ? 0 : ease((local - HOLD) / MORPH);
-    const A = shapes[idx], B = shapes[(idx + 1) % shapes.length];
-    if (idx !== lastIdx) { lastIdx = idx; label.textContent = A.name; }
-    label.style.opacity = m > 0.05 && m < 0.95 ? 0 : 1;
-    if (m >= 0.95) label.textContent = B.name;
-    const rs = A.r.map((r, i) => r + (B.r[i] - r) * m);
-    const hh = A.h + (B.h - A.h) * m;
+  function liftAt(el) {
+    const t = el % (CLOSED + MOVE + OPEN + MOVE);
+    if (t < CLOSED) return 0;
+    if (t < CLOSED + MOVE) return ease((t - CLOSED) / MOVE);
+    if (t < CLOSED + MOVE + OPEN) return 1;
+    return 1 - ease((t - CLOSED - MOVE - OPEN) / MOVE);
+  }
 
-    const w = vc.width, h = vc.height, cx = w / 2;
-    const R = w * 0.36, top = h * (0.5 - hh / 2) + h * 0.02, height = h * hh;
-    const base = top + height, tilt = 0.22;
-    const rot = el * 0.0006;
-    const relief = 0.035 * (0.5 + 0.5 * Math.sin(el * 0.0005));
-    const radius = (t, th) => {
-      const zone = Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.25) / 0.5))));
-      return R * profile(rs, t) * (1 + relief * zone * Math.sin(14 * th + t * 9));
-    };
-    vx.clearRect(0, 0, w, h);
+  function drawEnclosure(now) {
+    eraf = 0;
+    if (!encVisible) return;
+    const el = reduced ? 0 : now - et0;
+    const w = ec.width, h = ec.height;
+    const lift = reduced ? 1 : liftAt(el);
+    elabel.textContent = lift > 0.02 ? "lid: lifted" : "lid: assembled";
+    const yaw = 0.55 + el * 0.00035;
+    yawC = Math.cos(yaw); yawS = Math.sin(yaw);
+    S = w * 0.6; ecx = w / 2; ecy = h / 2 + 0.283 * S;
+    elw = Math.max(1, w / 420);
+    ex.clearRect(0, 0, w, h);
 
-    // shadow on the wheel
-    const rb = R * rs[0];
-    const g = vx.createRadialGradient(cx, base, 0, cx, base, rb * 1.8);
+    // shadow on the table
+    const g = ex.createRadialGradient(ecx, ecy, 0, ecx, ecy, S * 0.75);
     g.addColorStop(0, "rgba(0,0,0,0.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    vx.fillStyle = g;
-    vx.beginPath(); vx.ellipse(cx, base + 4, rb * 1.8, rb * 1.8 * tilt, 0, 0, Math.PI * 2); vx.fill();
+    ex.fillStyle = g;
+    ex.beginPath(); ex.ellipse(ecx, ecy + S * 0.04, S * 0.75, S * 0.75 * EL, 0, 0, Math.PI * 2); ex.fill();
 
-    // silhouette body with lathe shading
-    const sil = [];
-    for (let i = 0; i <= 60; i++) { const t = i / 60; sil.push([R * profile(rs, t), base - t * height]); }
-    const body = vx.createLinearGradient(cx - R, 0, cx + R, 0);
-    body.addColorStop(0, "#4a2014"); body.addColorStop(0.35, "#c8693f"); body.addColorStop(0.5, "#e98a5c"); body.addColorStop(1, "#3a170e");
-    vx.fillStyle = body;
-    vx.globalAlpha = 0.28;
-    vx.beginPath();
-    sil.forEach(([r, y], i) => i ? vx.lineTo(cx + r, y) : vx.moveTo(cx + r, y));
-    for (let i = sil.length - 1; i >= 0; i--) vx.lineTo(cx - sil[i][0], sil[i][1]);
-    vx.closePath(); vx.fill();
-    vx.globalAlpha = 1;
+    const shell = ex.createLinearGradient(ecx - S * 0.6, 0, ecx + S * 0.6, 0);
+    shell.addColorStop(0, "rgba(30,58,95,0.28)"); shell.addColorStop(0.45, "rgba(125,180,230,0.22)"); shell.addColorStop(1, "rgba(15,30,55,0.3)");
+    solid(body, 0, BH, shell);
 
+    // standoffs, the board and its parts, back to front
+    for (const [x, y] of posts) solid(shift(post, x, y), 0, PZ, "rgba(147,197,253,0.22)", "147,197,253", 0.25, 0.6);
+    ex.fillStyle = "rgba(52,211,153,0.2)";
+    ex.beginPath(); pcb.forEach(([x, y], i) => { const [px, py] = proj(x, y, PZ); i ? ex.lineTo(px, py) : ex.moveTo(px, py); }); ex.closePath(); ex.fill();
+    ring(pcb, PZ, "52,211,153", 0.35, 0.8, elw);
+    const order = parts.map(p => [p, p[0] * yawS + p[1] * yawC]).sort((a, b) => a[1] - b[1]);
+    for (const [[x, y, pw, pd, ph, kind]] of order) {
+      if (kind === "chip") solid(box(x, y, pw, pd), PZ, PZ + ph, "rgba(15,23,42,0.85)", "148,163,184", 0.4, 0.75);
+      else solid(box(x, y, pw, pd), PZ, PZ + ph, "rgba(251,191,36,0.22)", "251,191,36", 0.3, 0.75);
+    }
+
+    // the body's outlines and the openings in its walls
+    ring(body, 0, "147,197,253", 0.12, 0.8, elw);
+    ring(body, BH, "147,197,253", 0.2, 0.95, elw * 1.3);
+    ring(rim, BH, "147,197,253", 0.1, 0.45, elw);
+    solid(body, 0, BH, "rgba(0,0,0,0)", "147,197,253", 0.12, 0.9);
+    for (const f of faces) {
+      const facing = f.n[0] * yawS + f.n[1] * yawC;
+      ex.strokeStyle = `rgba(186,230,253,${0.12 + 0.7 * Math.max(0, facing)})`;
+      ex.lineWidth = elw;
+      for (const [u0, u1, z0, z1] of f.holes) {
+        const c = [[u0, z0], [u1, z0], [u1, z1], [u0, z1]].map(([u, z]) => proj(...f.at(u), z));
+        ex.beginPath(); c.forEach(([px, py], i) => i ? ex.lineTo(px, py) : ex.moveTo(px, py)); ex.closePath(); ex.stroke();
+      }
+    }
+
+    // the lid with its skirt and vent slots
+    const lz = BH + lift * LIFT;
+    if (lift > 0.02) ring(skirt, lz - 0.04, "219,234,254", 0.1, 0.5, elw);
+    const lidFill = ex.createLinearGradient(ecx - S * 0.6, 0, ecx + S * 0.6, 0);
+    lidFill.addColorStop(0, "rgba(60,95,140,0.4)"); lidFill.addColorStop(0.45, "rgba(160,200,240,0.32)"); lidFill.addColorStop(1, "rgba(30,50,85,0.42)");
+    solid(body, lz, lz + LID, lidFill, "219,234,254", 0.25, 1);
+    for (const s of slots) ring(s, lz + LID, "219,234,254", 0.3, 0.8, elw);
+
+    if (!reduced) eraf = requestAnimationFrame(drawEnclosure);
+  }
+
+  /* ---------- Space Radar: a globe with satellites, the aurora and the day/night line ---------- */
+  const rc = document.getElementById("radar");
+  const rx = rc.getContext("2d");
+  const rlabel = document.getElementById("radar-label");
+  // x right, y north, z towards the viewer; the Earth spins, the Sun and the orbits stay put
+  const TILT = 0.38, TC = Math.cos(TILT), TS = Math.sin(TILT);
+  const SUN = (() => { const v = [0.9, 0.2, 0.15], n = Math.hypot(...v); return v.map(c => c / n); })();
+  const D2R = Math.PI / 180;
+  const sph = (lat, lon) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
+  const tilt = ([x, y, z]) => [x, y * TC - z * TS, y * TS + z * TC];
+  const hidden = ([x, y, z]) => z < 0 && x * x + y * y < 1;
+  const grid = [];
+  for (let lat = -75; lat <= 75; lat += 15) for (let lon = 0; lon < 360; lon += 5) grid.push([lat * D2R, lon * D2R]);
+  for (let lon = 0; lon < 360; lon += 30) for (let lat = -85; lat <= 85; lat += 5) if (lat % 15) grid.push([lat * D2R, lon * D2R]);
+  // the day/night line: the great circle across the Sun's direction
+  const e1 = (() => { const v = [-SUN[2], 0, SUN[0]], n = Math.hypot(...v); return v.map(c => c / n); })();
+  const e2 = [SUN[1] * e1[2] - SUN[2] * e1[1], SUN[2] * e1[0] - SUN[0] * e1[2], SUN[0] * e1[1] - SUN[1] * e1[0]];
+  // [radius, inclination, ascending node, period ms, phase, count, spacing, colour]
+  const sats = [
+    [1.12, 51.6, 0.4, 9000, 0, 1, 0, "250,178,25"],
+    [1.08, 53, 2.3, 8600, 1.2, 9, 0.07, "200,232,255"],
+    [1.16, 98, -0.9, 10500, 2.5, 1, 0, "143,208,255"],
+    [1.45, 55, 1.2, 30000, 0.3, 2, Math.PI, "143,208,255"],
+  ];
+  function orbit(r, inc, node, u) {
+    const cu = Math.cos(u), su = Math.sin(u), ci = Math.cos(inc), si = Math.sin(inc);
+    return [r * (cu * Math.sin(node) + su * ci * Math.cos(node)), r * su * si, r * (cu * Math.cos(node) - su * ci * Math.sin(node))];
+  }
+  const quakes = [];
+
+  function sizeRadar() {
+    const r = rc.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    rc.width = r.width * dpr; rc.height = r.height * dpr;
+  }
+  sizeRadar(); addEventListener("resize", sizeRadar);
+
+  let radarVisible = false, rraf = 0, lastQuake = 0, lastClock = "";
+  const rt0 = performance.now();
+  new IntersectionObserver(([en]) => {
+    radarVisible = en.isIntersecting;
+    if (radarVisible && !rraf) rraf = requestAnimationFrame(drawRadar);
+  }).observe(rc);
+
+  function drawRadar(now) {
+    rraf = 0;
+    if (!radarVisible) return;
+    const el = reduced ? 0 : now - rt0;
+    const clock = new Date().toISOString().slice(11, reduced ? 16 : 19);
+    if (clock !== lastClock) { lastClock = clock; rlabel.textContent = `live · UTC ${clock}`; }
+    const w = rc.width, h = rc.height, cx = w / 2, cy = h / 2, R = w * 0.27;
     const lw = Math.max(1, w / 420);
-    // parallels: rings around the body, back faint, front bright
-    const rings = 26;
-    for (let j = 0; j <= rings; j++) {
-      const t = j / rings, y = base - t * height;
-      for (const front of [false, true]) {
-        vx.beginPath();
-        for (let s = 0; s <= 48; s++) {
-          const phi = front ? -Math.PI / 2 + Math.PI * s / 48 : Math.PI / 2 + Math.PI * s / 48;
-          const r = radius(t, phi - rot);
-          const px = cx + r * Math.sin(phi), py = y + r * Math.cos(phi) * tilt;
-          s ? vx.lineTo(px, py) : vx.moveTo(px, py);
-        }
-        vx.strokeStyle = front ? `rgba(244,162,97,${0.35 + 0.5 * t})` : "rgba(224,122,79,0.12)";
-        vx.lineWidth = front ? lw * 1.2 : lw;
-        vx.stroke();
+    const scr = ([x, y]) => [cx + x * R, cy - y * R];
+    const spin = el * 0.00012;
+    const earth = (lat, lon) => {
+      const p = sph(lat, lon + spin);
+      return [p, tilt(p)];
+    };
+    rx.clearRect(0, 0, w, h);
+
+    // range rings, crosshair and the sweep behind the globe
+    rx.lineWidth = lw;
+    for (const k of [1.22, 1.42, 1.62]) {
+      rx.strokeStyle = `rgba(94,177,255,${k === 1.62 ? 0.35 : 0.14})`;
+      rx.beginPath(); rx.arc(cx, cy, k * R, 0, Math.PI * 2); rx.stroke();
+    }
+    rx.strokeStyle = "rgba(94,177,255,0.1)";
+    rx.beginPath(); rx.moveTo(cx - 1.62 * R, cy); rx.lineTo(cx + 1.62 * R, cy); rx.moveTo(cx, cy - 1.62 * R); rx.lineTo(cx, cy + 1.62 * R); rx.stroke();
+    const sweep = el * 0.0011 - Math.PI / 2;
+    for (let i = 0; i < 24; i++) {
+      rx.fillStyle = `rgba(94,177,255,${0.012 + 0.01 * i})`;
+      rx.beginPath(); rx.moveTo(cx, cy); rx.arc(cx, cy, 1.62 * R, sweep - 0.7 + i * 0.7 / 24, sweep - 0.7 + (i + 1) * 0.7 / 24); rx.closePath(); rx.fill();
+    }
+    rx.strokeStyle = "rgba(200,232,255,0.6)";
+    rx.beginPath(); rx.moveTo(cx, cy); rx.lineTo(cx + Math.cos(sweep) * 1.62 * R, cy + Math.sin(sweep) * 1.62 * R); rx.stroke();
+
+    // atmosphere, the disc and the night side
+    const air = rx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.12);
+    air.addColorStop(0, "rgba(94,177,255,0.35)"); air.addColorStop(1, "rgba(94,177,255,0)");
+    rx.fillStyle = air; rx.beginPath(); rx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); rx.fill();
+    const sun = tilt(SUN), sl = Math.hypot(sun[0], sun[1]) || 1, dx = sun[0] / sl, dy = -sun[1] / sl;
+    const disc = rx.createRadialGradient(cx + dx * R * 0.35, cy + dy * R * 0.35, R * 0.1, cx, cy, R);
+    disc.addColorStop(0, "#1f5596"); disc.addColorStop(0.6, "#0f2a55"); disc.addColorStop(1, "#081a38");
+    rx.fillStyle = disc; rx.beginPath(); rx.arc(cx, cy, R, 0, Math.PI * 2); rx.fill();
+    const night = rx.createLinearGradient(cx + dx * R, cy + dy * R, cx - dx * R, cy - dy * R);
+    const edge = (1 + sun[2]) / 2;
+    night.addColorStop(0, "rgba(143,208,255,0.12)");
+    night.addColorStop(Math.max(0, edge - 0.08), "rgba(5,7,13,0)");
+    night.addColorStop(Math.min(1, edge + 0.04), "rgba(5,7,13,0.62)");
+    night.addColorStop(1, "rgba(5,7,13,0.72)");
+    rx.fillStyle = night; rx.beginPath(); rx.arc(cx, cy, R, 0, Math.PI * 2); rx.fill();
+
+    // graticule dots, bright by day
+    for (const [lat, lon] of grid) {
+      const [p, t] = earth(lat, lon);
+      if (t[2] <= 0) continue;
+      const day = Math.min(1, Math.max(0, (p[0] * SUN[0] + p[1] * SUN[1] + p[2] * SUN[2]) * 4 + 0.5));
+      const a = 0.15 + 0.6 * t[2];
+      rx.fillStyle = day > 0.5 ? `rgba(143,208,255,${a * day})` : `rgba(120,110,230,${a * 0.45})`;
+      const [sx, sy] = scr(t), d = lw * (0.8 + 0.8 * t[2]);
+      rx.fillRect(sx - d / 2, sy - d / 2, d, d);
+    }
+
+    // the day/night line
+    rx.setLineDash([lw * 4, lw * 3]);
+    rx.lineWidth = lw * 1.2;
+    rx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 96; i++) {
+      const a = i / 96 * Math.PI * 2;
+      const t = tilt([0, 1, 2].map(c => Math.cos(a) * e1[c] + Math.sin(a) * e2[c]));
+      if (t[2] < 0) { pen = false; continue; }
+      const [sx, sy] = scr(t);
+      pen ? rx.lineTo(sx, sy) : rx.moveTo(sx, sy); pen = true;
+    }
+    rx.strokeStyle = "rgba(250,178,25,0.55)"; rx.stroke();
+    rx.setLineDash([]);
+
+    // the aurora oval, fixed towards the night side
+    for (let i = 0; i < 140; i++) {
+      const lon = i / 140 * Math.PI * 2;
+      const lat = (67 + 3 * Math.sin(3 * lon + el * 0.0009) + 1.5 * Math.sin(7 * lon - el * 0.0013)) * D2R;
+      const t = tilt(sph(lat, lon));
+      if (t[2] <= 0) continue;
+      const p = sph(lat, lon), dark = Math.max(0, -(p[0] * SUN[0] + p[1] * SUN[1] + p[2] * SUN[2]));
+      const [sx, sy] = scr(t);
+      rx.fillStyle = `rgba(52,211,153,${(0.15 + 0.7 * dark) * t[2]})`;
+      rx.beginPath(); rx.arc(sx, sy, lw * (1.2 + 2 * dark), 0, Math.PI * 2); rx.fill();
+    }
+
+    // earthquakes: rings that ping and fade on the Earth's surface
+    if (!reduced && now - lastQuake > 1300) {
+      lastQuake = now;
+      quakes.push({ lat: (Math.random() * 115 - 55) * D2R, lon: Math.random() * Math.PI * 2, t0: now });
+      if (quakes.length > 6) quakes.shift();
+    }
+    for (const q of quakes) {
+      const k = (now - q.t0) / 2200;
+      if (k > 1) continue;
+      const [, t] = earth(q.lat, q.lon);
+      if (t[2] < 0.15) continue;
+      const [sx, sy] = scr(t);
+      rx.strokeStyle = `rgba(250,178,25,${(1 - k) * 0.9})`;
+      rx.lineWidth = lw * 1.3;
+      rx.beginPath(); rx.ellipse(sx, sy, lw * (2 + 12 * k), lw * (2 + 12 * k) * t[2], 0, 0, Math.PI * 2); rx.stroke();
+      rx.fillStyle = `rgba(255,243,196,${1 - k})`;
+      rx.beginPath(); rx.arc(sx, sy, lw * 1.5, 0, Math.PI * 2); rx.fill();
+    }
+
+    // satellites with their orbits and trails
+    rx.font = `${Math.round(11 * lw)}px "JetBrains Mono", monospace`;
+    sats.forEach(([r, inc, node, period, phase, count, gap, rgb], si) => {
+      inc *= D2R;
+      const u0 = phase + el / period * Math.PI * 2;
+      rx.fillStyle = `rgba(${rgb},0.18)`;
+      for (let i = 0; i < 120; i++) {
+        const t = tilt(orbit(r, inc, node, i / 120 * Math.PI * 2));
+        if (hidden(t)) continue;
+        const [sx, sy] = scr(t);
+        rx.fillRect(sx - lw / 2, sy - lw / 2, lw, lw);
       }
-    }
-    // meridians on the front half, turning with the wheel
-    const mer = 18;
-    for (let k = 0; k < mer; k++) {
-      const th = (k / mer) * Math.PI * 2, phi = th + rot;
-      const c = Math.cos(phi);
-      if (c < 0) continue;
-      vx.beginPath();
-      for (let j = 0; j <= 40; j++) {
-        const t = j / 40, y = base - t * height, r = radius(t, th);
-        const px = cx + r * Math.sin(phi), py = y + r * c * tilt;
-        j ? vx.lineTo(px, py) : vx.moveTo(px, py);
-      }
-      vx.strokeStyle = `rgba(255,214,186,${0.1 + 0.45 * c})`;
-      vx.lineWidth = lw;
-      vx.stroke();
-    }
-    // rim
-    const rr = R * rs[rs.length - 1];
-    vx.beginPath(); vx.ellipse(cx, top, rr, rr * tilt, 0, 0, Math.PI * 2);
-    vx.strokeStyle = "#ffd6ba"; vx.lineWidth = lw * 2; vx.stroke();
-
-    if (!reduced) vraf = requestAnimationFrame(drawVessel);
-  }
-
-  /* ---------- Brain Trainer: Odd One Out ---------- */
-  const pairs = [["🍏", "🍎"], ["😀", "😃"], ["🌕", "🌖"], ["🐟", "🐠"], ["⭐", "🌟"], ["🔵", "🟣"], ["🙂", "🙃"], ["🌲", "🌳"], ["🕐", "🕑"], ["🐶", "🐱"], ["🍋", "🍌"], ["❄️", "💧"]];
-  const board = document.getElementById("board"), scoreEl = document.getElementById("score");
-  let score = 0, busy = false;
-
-  function round() {
-    const size = score < 3 ? 3 : score < 7 ? 4 : 5;
-    const [same, odd] = pairs[(Math.random() * pairs.length) | 0];
-    const flip = Math.random() < 0.5;
-    const a = flip ? odd : same, b = flip ? same : odd;
-    const target = (Math.random() * size * size) | 0;
-    board.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-    board.innerHTML = "";
-    for (let i = 0; i < size * size; i++) {
-      const tile = document.createElement("button");
-      tile.className = "tile"; tile.type = "button";
-      tile.textContent = i === target ? b : a;
-      tile.addEventListener("click", () => {
-        if (busy) return;
-        if (i === target) {
-          busy = true; score++; scoreEl.textContent = score === 10 ? "10 🔥" : score;
-          tile.classList.add("win");
-          setTimeout(() => { busy = false; round(); }, 420);
-        } else {
-          tile.classList.remove("miss"); void tile.offsetWidth; tile.classList.add("miss");
+      for (let n = 0; n < count; n++) {
+        const u = u0 - n * gap;
+        if (count === 1) {
+          for (let j = 1; j <= 30; j++) {
+            const a = tilt(orbit(r, inc, node, u - j * 0.025)), b = tilt(orbit(r, inc, node, u - (j - 1) * 0.025));
+            if (hidden(a) || hidden(b)) continue;
+            rx.strokeStyle = `rgba(${rgb},${0.7 * (1 - j / 30)})`;
+            rx.lineWidth = lw * 1.5;
+            const [ax, ay] = scr(a), [bx, by] = scr(b);
+            rx.beginPath(); rx.moveTo(ax, ay); rx.lineTo(bx, by); rx.stroke();
+          }
         }
-      });
-      board.appendChild(tile);
-    }
+        const t = tilt(orbit(r, inc, node, u));
+        if (hidden(t)) continue;
+        const [sx, sy] = scr(t), big = si === 0;
+        if (big) {
+          const glow = rx.createRadialGradient(sx, sy, 0, sx, sy, lw * 10);
+          glow.addColorStop(0, "rgba(255,209,102,0.8)"); glow.addColorStop(1, "rgba(250,178,25,0)");
+          rx.fillStyle = glow; rx.beginPath(); rx.arc(sx, sy, lw * 10, 0, Math.PI * 2); rx.fill();
+        }
+        rx.fillStyle = `rgb(${rgb})`;
+        rx.beginPath(); rx.arc(sx, sy, lw * (big ? 3.2 : 1.8), 0, Math.PI * 2); rx.fill();
+        if (big) { rx.fillStyle = "#fff3c4"; rx.fillText("ISS", sx + lw * 7, sy - lw * 5); }
+      }
+    });
+
+    if (!reduced) rraf = requestAnimationFrame(drawRadar);
   }
-  round();
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
